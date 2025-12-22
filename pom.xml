@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.zhanghongbin</groupId>
+    <artifactId>zebra-spring-boot-extension-dependencies</artifactId>
+    <version>1.2.2</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <auto-service.version>1.1.1</auto-service.version>
+        <!--        数据比对-->
+        <data-check.version>1.0-SNAPSHOT</data-check.version>
+        <disruptor-spring-boot-starter.version>2.7.x.20240823.RELEASE</disruptor-spring-boot-starter.version>
+        <dubbo.version>3.2.14</dubbo.version>
+        <fast-retry.version>0.0.2</fast-retry.version>
+        <forest.version>1.5.35</forest.version>
+        <ip2region.version>2.7.0</ip2region.version>
+        <jdframe.version>0.0.2</jdframe.version>
+        <kilim.version>2.0.0</kilim.version>
+        <openfeign.version>3.1.8</openfeign.version>
+        <pinyin.version>0.4.0</pinyin.version>
+        <sensitive-word.version>0.15.0</sensitive-word.version>
+        <spel-validator.version>0.5.0-beta</spel-validator.version>
+        <weixin4j.version>2.0.0</weixin4j.version>
+        <word-checker.version>1.1.0</word-checker.version>
+        <yitter.version>1.0.6</yitter.version>
+        <roguemap.version>1.0.0-BETA2</roguemap.version>
+        <hppc.version>0.10.0</hppc.version>
+        <eclipse-collections.version>12.0.0.M3</eclipse-collections.version>
+    </properties>
+
+    <dependencyManagement>
+
+        <dependencies>
+
+            <dependency>
+                <groupId>org.eclipse.collections</groupId>
+                <artifactId>eclipse-collections</artifactId>
+                <version>${eclipse-collections.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.eclipse.collections</groupId>
+                <artifactId>eclipse-collections-api</artifactId>
+                <version>${eclipse-collections.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.carrotsearch</groupId>
+                <artifactId>hppc</artifactId>
+                <version>${hppc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.yomahub</groupId>
+                <artifactId>roguemap</artifactId>
+                <version>${roguemap.version}</version>
+            </dependency>
+
+            <!-- Kilim协程框架 -->
+            <dependency>
+                <groupId>org.kilim</groupId>
+                <artifactId>kilim</artifactId>
+                <version>${kilim.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.starslink</groupId>
+                <artifactId>data-check</artifactId>
+                <version>${data-check.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.google.auto.service</groupId>
+                <artifactId>auto-service</artifactId>
+                <version>${auto-service.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.google.guava</groupId>
+                        <artifactId>guava</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.lionsoul</groupId>
+                <artifactId>ip2region</artifactId>
+                <version>${ip2region.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.houbb</groupId>
+                <artifactId>sensitive-word</artifactId>
+                <version>${sensitive-word.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.sticki</groupId>
+                <artifactId>spel-validator-javax</artifactId>
+                <version>${spel-validator.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.github.burukeyou</groupId>
+                <artifactId>jdframe</artifactId>
+                <version>${jdframe.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.houbb</groupId>
+                <artifactId>pinyin</artifactId>
+                <version>${pinyin.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jeecgframework</groupId>
+                <artifactId>weixin4j</artifactId>
+                <version>${weixin4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.houbb</groupId>
+                <artifactId>word-checker</artifactId>
+                <version>${word-checker.version}</version>
+            </dependency>
+            <!-- 雪花id -->
+            <dependency>
+                <groupId>com.github.yitter</groupId>
+                <artifactId>yitter-idgenerator</artifactId>
+                <version>${yitter.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.hiwepy</groupId>
+                <artifactId>disruptor-spring-boot-starter</artifactId>
+                <version>${isruptor-spring-boot-starter.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.github.burukeyou</groupId>
+                <artifactId>fast-retry-all</artifactId>
+                <version>${fast-retry.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.dubbo</groupId>
+                <artifactId>dubbo-spring-boot-starter</artifactId>
+                <version>${dubbo.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.javassist</groupId>
+                        <artifactId>javassist</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>org.yaml</groupId>
+                        <artifactId>snakeyaml</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-all</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>org.springframework</groupId>
+                        <artifactId>spring-context</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.alibaba.fastjson2</groupId>
+                        <artifactId>fastjson2</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- rpc open -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-openfeign</artifactId>
+                <version>${openfeign.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+                <version>${openfeign.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.dtflys.forest</groupId>
+                <artifactId>forest-spring-boot-starter</artifactId>
+                <version>${forest.version}</version>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+</project>
