@@ -6,28 +6,48 @@
     <artifactId>zebra-spring-boot-extension-dependencies</artifactId>
     <version>1.2.2</version>
     <packaging>pom</packaging>
+    <name>zebra-spring-boot-extension-dependencies</name>
+    <description>Parent pom providing dependency and plugin management for applications built with Maven</description>
+    <url>https://gitee.com/zhanghongbin/zebra-spring-boot-extension-dependencies</url>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>zhanghongbin</name>
+            <email>zhanghongbin@qq.com</email>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://gitee.com/zhanghongbin/zebra-spring-boot-extension-dependencies.git</connection>
+        <developerConnection>scm:git:https://gitee.com/zhanghongbin/zebra-spring-boot-extension-dependencies.git</developerConnection>
+        <url>https://gitee.com/zhanghongbin/zebra-spring-boot-extension-dependencies</url>
+    </scm>
 
     <properties>
         <auto-service.version>1.1.1</auto-service.version>
         <!--        数据比对-->
-        <data-check.version>1.0-SNAPSHOT</data-check.version>
+        <!--        <data-check.version>1.0-SNAPSHOT</data-check.version>-->
         <disruptor-spring-boot-starter.version>2.7.x.20240823.RELEASE</disruptor-spring-boot-starter.version>
         <dubbo.version>3.2.14</dubbo.version>
+        <eclipse-collections.version>12.0.0.M3</eclipse-collections.version>
         <fast-retry.version>0.0.2</fast-retry.version>
         <forest.version>1.5.35</forest.version>
+        <hppc.version>0.10.0</hppc.version>
         <ip2region.version>2.7.0</ip2region.version>
         <jdframe.version>0.0.2</jdframe.version>
         <kilim.version>2.0.0</kilim.version>
         <openfeign.version>3.1.8</openfeign.version>
         <pinyin.version>0.4.0</pinyin.version>
+        <roguemap.version>1.0.0-BETA2</roguemap.version>
         <sensitive-word.version>0.15.0</sensitive-word.version>
         <spel-validator.version>0.5.0-beta</spel-validator.version>
         <weixin4j.version>2.0.0</weixin4j.version>
         <word-checker.version>1.1.0</word-checker.version>
         <yitter.version>1.0.6</yitter.version>
-        <roguemap.version>1.0.0-BETA2</roguemap.version>
-        <hppc.version>0.10.0</hppc.version>
-        <eclipse-collections.version>12.0.0.M3</eclipse-collections.version>
     </properties>
 
     <dependencyManagement>
@@ -64,11 +84,11 @@
                 <version>${kilim.version}</version>
             </dependency>
 
-            <dependency>
-                <groupId>com.starslink</groupId>
-                <artifactId>data-check</artifactId>
-                <version>${data-check.version}</version>
-            </dependency>
+            <!--            <dependency>-->
+            <!--                <groupId>com.starslink</groupId>-->
+            <!--                <artifactId>data-check</artifactId>-->
+            <!--                <version>${data-check.version}</version>-->
+            <!--            </dependency>-->
 
             <dependency>
                 <groupId>com.google.auto.service</groupId>
@@ -186,5 +206,122 @@
 
         </dependencies>
     </dependencyManagement>
+
+    <profiles>
+        <profile>
+            <id>sonatype</id>
+            <build>
+                <plugins>
+                    <!-- 代码格式化工具 -->
+                    <plugin>
+                        <groupId>com.diffplug.spotless</groupId>
+                        <artifactId>spotless-maven-plugin</artifactId>
+                        <version>2.43.0</version>
+                        <configuration>
+                            <formats>
+                                <format>
+                                    <includes>
+                                        <include>*.md</include>
+                                        <include>.gitignore</include>
+                                    </includes>
+                                    <trimTrailingWhitespace/>
+                                    <endWithNewline/>
+                                    <indent>
+                                        <tabs>true</tabs>
+                                        <spacesPerTab>2</spacesPerTab>
+                                    </indent>
+                                </format>
+                            </formats>
+                            <java>
+                                <cleanthat/>
+                                <palantirJavaFormat/>
+                                <importOrder>
+                                    <order>,javax|java,\#</order>
+                                </importOrder>
+                                <removeUnusedImports/>
+                                <formatAnnotations/>
+                            </java>
+                            <pom>
+                                <includes>
+                                    <include>pom.xml</include>
+                                </includes>
+                                <sortPom>
+                                    <encoding>UTF-8</encoding>
+                                    <keepBlankLines>true</keepBlankLines>
+                                    <nrOfIndentSpace>4</nrOfIndentSpace>
+                                    <indentBlankLines>false</indentBlankLines>
+                                    <indentSchemaLocation>true</indentSchemaLocation>
+                                    <expandEmptyElements>false</expandEmptyElements>
+                                    <sortProperties>true</sortProperties>
+                                </sortPom>
+                            </pom>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>apply</goal>
+                                </goals>
+                                <phase>compile</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.9.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>sonatype</publishingServerId>
+                            <tokenAuth>true</tokenAuth>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.5</version>
+                        <configuration>
+                            <!-- 改成你自己的路径 -->
+                            <executable>C:\Program Files (x86)\GnuPG\bin\gpg.exe</executable>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                                <phase>verify</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <!-- maven Source插件 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.3.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.10.0</version>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>
